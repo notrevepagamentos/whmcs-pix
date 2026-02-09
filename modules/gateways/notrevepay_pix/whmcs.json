@@ -1,0 +1,31 @@
+{
+  "schema": "1.0",
+  "type": "whmcs-gateways",
+  "name": "notrevepay_pix",
+  "license": "proprietary",
+  "category": "payments",
+  "description": {
+    "name": "Notreve Pay PIX",
+    "tagline": "Modulo PIX (v1.0) para WHMCS.",
+    "long": "",
+    "features": [
+      "Emissao de cobranca PIX (QR Code) via API Notreve Pay.",
+      "Confirmacao automatica via webhook.",
+      "Exibicao do QR Code e do codigo copia-e-cola na fatura."
+    ]
+  },
+  "logo": {
+    "filename": "logo.png"
+  },
+  "support": {
+    "homepage": "https://notrevepay.com.br/",
+    "support_url": "https://notrevepay.com.br/",
+    "email": "suporte@notrevepay.com.br"
+  },
+  "authors": [
+    {
+      "name": "Notreve Pagamentos LTDA",
+      "homepage": "https://notrevepay.com.br/"
+    }
+  ]
+}

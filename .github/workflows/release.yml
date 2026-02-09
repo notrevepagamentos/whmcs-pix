@@ -1,0 +1,22 @@
+name: Build Release ZIP
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create ZIP (WHMCS root)
+        run: |
+          zip -r notrevepay-whmcs-pix-${GITHUB_REF_NAME}.zip modules includes README.md CHANGELOG.md LICENSE docs
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notrevepay-whmcs-pix-${{ github.ref_name }}
+          path: notrevepay-whmcs-pix-${{ github.ref_name }}.zip

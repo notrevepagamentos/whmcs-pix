@@ -1,48 +1,46 @@
 # Notreve Pay – PIX para WHMCS
 
-Módulo oficial de pagamento PIX para WHMCS integrado à Notreve Pay.
+Modulo oficial de pagamento PIX para WHMCS integrado a Notreve Pay.
 
-Permite gerar cobranças PIX diretamente na fatura, com atualização automática
-de status via webhook, sem redirecionamentos externos e sem cobranças duplicadas.
-
----
-
-## ✨ Funcionalidades
-
-- Geração de PIX direto na fatura
-- Botão "Pagar com PIX"
-- QR Code + Copia e Cola
-- Anti-duplicidade (idempotência)
-- Atualização automática da fatura após pagamento
-- Suporte a Webhooks de pagamento
-- Monitoramento de MED (infrações PIX)
+- Gera PIX direto na fatura (botao "Pagar com PIX")
+- Reutiliza cobranca pendente (nao duplica PIX em reload)
+- Confirma automaticamente via webhook (pix_cashin)
+- Suporta MED (med_iniciada / med_finalizada) para monitoramento e auditoria
 - Logs completos no WHMCS
 
----
-
-## 📦 Requisitos
-
-- WHMCS 8.x ou superior
+## Requisitos
+- WHMCS 8.x+
 - PHP 7.4+
 - Conta ativa na Notreve Pay
-- Token de API válido
+- Token de API (Bearer)
 
----
-
-## 🚀 Instalação rápida
-
-1. Baixe o módulo
-2. Envie a pasta para a raiz do WHMCS
-3. Acesse:
-   - Setup → Payments → Payment Gateways
+## Instalacao (copiar na raiz do WHMCS)
+1. Baixe o ZIP da release deste repositorio
+2. Extraia e envie as pastas **modules/** e **includes/** para a raiz do seu WHMCS
+3. No WHMCS: Setup -> Payments -> Payment Gateways
 4. Ative **Notreve Pay - PIX**
-5. Configure o Token e User-Agent
+5. Configure Token, User-Agent e (opcional) Webhook Secret
 
-📘 Guia completo: [docs/instalacao.md](docs/instalacao.md)
+Guias:
+- Instalacao: docs/instalacao.md
+- Configuracao: docs/configuracao.md
+- Webhook: docs/webhook.md
+- Fluxo PIX: docs/fluxo-pix.md
+- MED: docs/meds.md
+- FAQ: docs/faq.md
 
----
+## Webhook (Notreve Pay)
+Aponte o webhook para:
 
-## 🔗 Webhook
+`https://SEU-DOMINIO/modules/gateways/callback/notrevepay_pix.php`
 
-Configure o webhook na Notreve Pay apontando para:
+Eventos suportados:
+- pix_cashin: paid, refunded, expired
+- med_iniciada
+- med_finalizada
 
+## Versao
+- v1.0.1
+
+## Licenca
+MIT © 2026 Notreve Pagamentos LTDA
