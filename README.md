@@ -32,7 +32,7 @@ de status via webhook, sem redirecionamentos externos e sem cobranças duplicada
 ## 🚀 Instalação rápida
 
 1. Baixe o módulo
-2. Envie a pasta `modules/` para a raiz do WHMCS
+2. Envie a pasta para a raiz do WHMCS
 3. Acesse:
    - Setup → Payments → Payment Gateways
 4. Ative **Notreve Pay - PIX**
